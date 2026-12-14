@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Ticket } from "lucide-react";
-import { Eyebrow, PlayButton, HEX, Shape } from "./primitives";
+import { Eyebrow, PlayButton, HEX, Shape, MediaPlaceholder } from "./primitives";
 import { ATTRACTIONS, TICKET_URL } from "@/data/content";
 
 export default function KeyAttractions() {
@@ -10,9 +10,9 @@ export default function KeyAttractions() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
           <div className="max-w-2xl">
-            <Eyebrow color="coral">Key Attractions</Eyebrow>
+            <Eyebrow color="coral">Featured Attractions</Eyebrow>
             <h2 className="mt-4 text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tighter leading-[0.9]">
-              Big Games. <span className="text-pink">Real Challenges.</span> Bragging Rights.
+              Which game will <span className="text-pink">settle the score?</span>
             </h2>
           </div>
           <PlayButton href={TICKET_URL} color="coral" testid="attractions-register-btn"><Ticket className="h-5 w-5" /> Register Now</PlayButton>
@@ -33,7 +33,11 @@ export default function KeyAttractions() {
               >
                 <div className="relative">
                   <div className={`relative overflow-hidden border-[4px] border-ink shadow-[10px_10px_0px_0px_#141414] ${flip ? "rounded-[2rem] rounded-bl-[6rem]" : "rounded-[2rem] rounded-tr-[6rem]"}`}>
-                    <img src={a.img} alt={a.title} className="h-[300px] sm:h-[420px] w-full object-cover" loading="lazy" />
+                    {a.img ? (
+                      <img src={a.img} alt={a.title} className="h-[300px] sm:h-[420px] w-full object-cover" loading="lazy" />
+                    ) : (
+                      <div className="h-[300px] sm:h-[420px] w-full"><MediaPlaceholder color={a.color} label={`${a.title} photo`} /></div>
+                    )}
                     <div className="absolute inset-0 mix-blend-multiply opacity-15" style={{ backgroundColor: HEX[a.color] }} />
                   </div>
                   <div className="absolute -top-5 -left-4 animate-floaty"><Shape type={["star","triangle","plus"][i]} color={a.color} size={56} /></div>

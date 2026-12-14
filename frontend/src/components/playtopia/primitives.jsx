@@ -43,11 +43,14 @@ export const PlayButton = ({ children, href, color = "pink", light = false, clas
   const bg = HEX[color];
   const isLightText = color === "teal" || color === "amber" || color === "lime";
   const textColor = isLightText ? HEX.ink : "#fff";
+  const isExternal = typeof href === "string" && /^https?:\/\//.test(href);
+  const externalProps = isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {};
   return (
     <a
       href={href}
       onClick={onClick}
       data-testid={testid}
+      {...externalProps}
       className={`group inline-flex items-center gap-3 rounded-full border-[3px] border-ink px-7 py-3.5 text-sm sm:text-base font-extrabold uppercase tracking-wide shadow-[6px_6px_0px_0px_#141414] hover:shadow-[2px_2px_0px_0px_#141414] hover:translate-x-[4px] hover:translate-y-[4px] transition-[transform,box-shadow] duration-150 will-change-transform ${className}`}
       style={{ backgroundColor: bg, color: textColor }}
     >
@@ -76,3 +79,23 @@ export const Logo = ({ className = "h-8" }) => (
 );
 
 export const PlaytopiaMark = Logo;
+
+/* Small "2.0" badge placed beside the logo until approved 2.0 artwork lands. */
+export const VersionBadge = ({ className = "" }) => (
+  <span
+    className={`inline-grid place-items-center rounded-full border-[3px] border-ink bg-pink px-2.5 py-0.5 font-black leading-none text-white ${className}`}
+    aria-label="Playtopia 2.0"
+  >
+    2.0
+  </span>
+);
+
+/* Branded stand-in for photos the event team hasn't supplied yet. */
+export const MediaPlaceholder = ({ color = "teal", label = "Photo coming soon", className = "" }) => (
+  <div className={`grid h-full w-full place-items-center ${className}`} style={{ backgroundColor: HEX[color] }} role="img" aria-label={label}>
+    <div className="flex flex-col items-center gap-2 px-4 text-center">
+      <Shape type="plus" color="cream" size={38} />
+      <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-cream/90">{label}</span>
+    </div>
+  </div>
+);
