@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Ticket } from "lucide-react";
 import { Eyebrow, PlayButton, HEX, Shape, MediaPlaceholder } from "./primitives";
-import { ATTRACTIONS, TICKET_URL } from "@/data/content";
+import { ATTRACTIONS, MORE_AT_PLAYTOPIA, SPONSORS, TICKET_URL } from "@/data/content";
 
 export default function KeyAttractions() {
   return (
@@ -54,6 +54,61 @@ export default function KeyAttractions() {
               </motion.div>
             );
           })}
+        </div>
+
+        {/* More at Playtopia */}
+        <div className="mt-24" data-testid="more-at-playtopia">
+          <Eyebrow color="teal">More at Playtopia</Eyebrow>
+          <h3 className="mt-3 text-3xl sm:text-5xl font-black uppercase tracking-tighter leading-[0.95]">
+            Plenty more to play.
+          </h3>
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {MORE_AT_PLAYTOPIA.map((m, i) => {
+              const dark = m.color === "pink" || m.color === "coral" || m.color === "purple";
+              return (
+                <motion.div
+                  key={m.title}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.5, delay: i * 0.08 }}
+                  className="relative overflow-hidden rounded-3xl border-[3px] border-ink p-7 shadow-[6px_6px_0px_0px_#141414]"
+                  style={{ backgroundColor: HEX[m.color], color: dark ? "#fff" : "#141414" }}
+                  data-testid={`more-card-${i}`}
+                >
+                  <h4 className="text-xl sm:text-2xl font-black uppercase tracking-tight">{m.title}</h4>
+                  <p className="mt-3 text-sm sm:text-base font-semibold leading-snug max-w-[24ch]">{m.line}</p>
+                  <div className="absolute -bottom-4 -right-4 opacity-90"><Shape type={["star", "plus", "triangle", "circle"][i]} color="cream" size={56} /></div>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* Sponsors / Partner Play Zone */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.55 }}
+            className="mt-6 grid overflow-hidden rounded-3xl border-[3px] border-ink bg-cream shadow-[6px_6px_0px_0px_#141414] md:grid-cols-[0.9fr_1.1fr]"
+            data-testid="sponsors-card"
+          >
+            <div className="relative h-52 overflow-hidden border-b-[3px] border-ink md:h-auto md:border-b-0 md:border-r-[3px]">
+              {SPONSORS.img ? (
+                <img src={SPONSORS.img} alt={SPONSORS.title} className="h-full w-full object-cover" loading="lazy" />
+              ) : (
+                <MediaPlaceholder color={SPONSORS.color} label={`${SPONSORS.title} photo`} />
+              )}
+            </div>
+            <div className="flex flex-col justify-center p-7 sm:p-9">
+              <div className="inline-flex w-fit rounded-full border-2 border-ink px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-white" style={{ backgroundColor: HEX[SPONSORS.color] }}>
+                Partners
+              </div>
+              <h4 className="mt-4 text-3xl sm:text-4xl font-black uppercase tracking-tighter">{SPONSORS.title}</h4>
+              <p className="mt-3 max-w-md text-base sm:text-lg font-medium text-ink/75">{SPONSORS.line}</p>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

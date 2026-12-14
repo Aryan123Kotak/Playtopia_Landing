@@ -91,8 +91,7 @@ export const ZONES = [
   },
 ];
 
-// Grown-Up Zone dedicated section. `activities` are suggested games held back
-// until the host confirms the programme — not rendered yet.
+// Grown-Up Zone dedicated section.
 export const GROWN_UP = {
   intro: [
     "You’ve spent years cheering from the sidelines. This time, hand the cheering over to the kids. Team up with a friend, challenge another parent or meet someone new over a quick game.",
@@ -103,22 +102,28 @@ export const GROWN_UP = {
     { title: "Find a teammate", line: "Pair up for a challenge and find out who’s better at giving instructions and who’s better at ignoring them.", color: "teal", emoji: "🤝" },
     { title: "Meet the other parents", line: "You know each other from school pick-up. Now find out who gets competitive when the clock starts ticking.", color: "amber", emoji: "⏱" },
   ],
-  // Held until the host confirms the programme (do not publish yet):
   activities: [
-    { title: "Cup Stack Sprint", line: "Build a pyramid of cups and take it back down before your opponent finishes." },
-    { title: "Back-to-Back Sketch", line: "One player describes a picture. The other draws it without seeing it. Compare the results." },
-    { title: "Act It Out", line: "Get your team to guess the phrase before time runs out. No talking allowed." },
+    { title: "Cup Stack Sprint", line: "Build a pyramid of cups and take it back down before your opponent finishes.", color: "teal" },
+    { title: "Back-to-Back Sketch", line: "One player describes a picture. The other draws it without seeing it. Compare the results.", color: "coral" },
+    { title: "Act It Out", line: "Get your team to guess the phrase before time runs out. No talking allowed.", color: "amber" },
   ],
 };
 
-// "More at Playtopia" secondary cards + Sponsors — held until reservations /
-// partners are confirmed. Not rendered yet.
+// "More at Playtopia" secondary cards.
 export const MORE_AT_PLAYTOPIA = [
-  { title: "F1 Simulator", line: "Take the wheel and see who sets the fastest lap in your group." },
-  { title: "Pinball", line: "Keep the ball alive long enough to beat your best score." },
-  { title: "Foosball", line: "Pick a side and see who scores the winning goal." },
-  { title: "Food & Drinks", line: "Grab a bite between rounds while you plan your next move." },
+  { title: "F1 Simulator", line: "Take the wheel and see who sets the fastest lap in your group.", color: "coral" },
+  { title: "Pinball", line: "Keep the ball alive long enough to beat your best score.", color: "teal" },
+  { title: "Foosball", line: "Pick a side and see who scores the winning goal.", color: "amber" },
+  { title: "Food & Drinks", line: "Grab a bite between rounds while you plan your next move.", color: "lime" },
 ];
+
+// Optional Sponsors Zone — partner-run stalls between rounds.
+export const SPONSORS = {
+  title: "Partner Play Zone",
+  line: "Stop by our partners’ stalls for hands-on games and quick challenges between rounds.",
+  img: IMAGES.sponsors,
+  color: "purple",
+};
 
 export const PERSONAS = [
   { name: "The Strategist", line: "You’ve already planned your next three turns.", color: "teal", emoji: "♟" },

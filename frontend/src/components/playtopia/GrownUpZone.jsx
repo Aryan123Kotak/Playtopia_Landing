@@ -60,6 +60,29 @@ export default function GrownUpZone() {
           ))}
         </div>
 
+        {/* Activity line-up */}
+        <div className="mt-16">
+          <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">The line-up</h3>
+          <div className="mt-6 grid gap-6 sm:grid-cols-3">
+            {GROWN_UP.activities.map((a, i) => (
+              <motion.div
+                key={a.title}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="relative overflow-hidden rounded-3xl border-[3px] border-ink bg-cream p-7 shadow-[6px_6px_0px_0px_#141414]"
+                data-testid={`grown-up-activity-${i}`}
+              >
+                <div className="text-xs font-extrabold uppercase tracking-[0.2em]" style={{ color: HEX[a.color] }}>0{i + 1}</div>
+                <h4 className="mt-3 text-xl sm:text-2xl font-black uppercase tracking-tight">{a.title}</h4>
+                <p className="mt-2 text-base font-medium text-ink/75 leading-snug">{a.line}</p>
+                <div className="absolute -bottom-3 -right-3 opacity-80"><Shape type={["plus", "star", "triangle"][i]} color={a.color} size={44} /></div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
         {/* Booking */}
         <div className="mt-14 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between rounded-3xl border-[3px] border-ink bg-pink/10 p-8">
           <div className="text-2xl sm:text-3xl font-black uppercase tracking-tight">Ready to challenge your friends?</div>
