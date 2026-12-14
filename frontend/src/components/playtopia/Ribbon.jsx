@@ -2,7 +2,7 @@ import React from "react";
 import Marquee from "react-fast-marquee";
 import { HEX } from "./primitives";
 
-const ITEMS = ["Rediscover Play", "Rediscover People", "Pune 2026", "1000+ Games", "Three Zones", "One Evening"];
+const ITEMS = ["The Festival of Play", "Grown-Up Zone", "Pune 2027", "200+ Board Games", "7 February", "Undri"];
 
 export default function Ribbon({ color = "coral", direction = "left" }) {
   return (

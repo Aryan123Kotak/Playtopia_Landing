@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
 import { CalendarDays, MapPin, Clock, ArrowDown, Ticket } from "lucide-react";
-import { Shape, PlayButton, PlaytopiaMark } from "./primitives";
+import { Shape, PlayButton, PlaytopiaMark, VersionBadge } from "./primitives";
 import { EVENT, IMAGES, TICKET_URL } from "@/data/content";
 
 const Line = ({ children, className = "" }) => (
@@ -66,25 +66,27 @@ export default function Hero() {
       <motion.div style={{ opacity: heroOpacity }} className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="mb-6 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-lime px-4 py-1.5 text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em]">
-            India's First Board Game Festival
+            The Festival of Play
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.85, delay: 0.15, ease: [0.22, 1, 0.36, 1] }} className="w-full">
-            <PlaytopiaMark className="w-[90vw] max-w-[560px] lg:max-w-[720px] drop-shadow-[0_10px_30px_rgba(20,20,20,0.12)]" />
+          <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.85, delay: 0.15, ease: [0.22, 1, 0.36, 1] }} className="flex w-full items-start gap-2 sm:gap-4">
+            <PlaytopiaMark className="w-[66vw] max-w-[460px] lg:max-w-[620px] drop-shadow-[0_10px_30px_rgba(20,20,20,0.12)]" />
+            <VersionBadge className="mt-1 text-base sm:text-2xl shrink-0" />
           </motion.div>
 
           <div className="mt-10 max-w-xl text-2xl sm:text-4xl font-bold tracking-tight leading-snug">
-            <Line>India's First Board Game Festival</Line>
-            <Line className="text-pink">Rolls Into Pune.</Line>
+            <Line className="text-pink">Pune, ready for a rematch?</Line>
           </div>
 
           <motion.div initial={false} className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm sm:text-base font-bold uppercase tracking-wide">
-            <span className="inline-flex items-center gap-2"><CalendarDays className="h-5 w-5 text-teal" /> {EVENT.date}</span>
+            <span className="inline-flex items-center gap-2"><CalendarDays className="h-5 w-5 text-teal" /> {EVENT.dateFull}</span>
             <span className="h-4 w-[2px] bg-ink hidden sm:block" />
             <span className="inline-flex items-center gap-2"><Clock className="h-5 w-5 text-amber" /> {EVENT.time}</span>
             <span className="h-4 w-[2px] bg-ink hidden sm:block" />
-            <span className="inline-flex items-center gap-2"><MapPin className="h-5 w-5 text-coral" /> Dhruv Global School, Nande</span>
+            <span className="inline-flex items-center gap-2"><MapPin className="h-5 w-5 text-coral" /> {EVENT.venueShort}</span>
           </motion.div>
+
+          <div className="mt-2 text-xs sm:text-sm font-bold uppercase tracking-wide text-ink/60">{EVENT.ages}</div>
 
           <motion.div initial={false} className="mt-8 flex flex-wrap items-center gap-4">
             <PlayButton href={TICKET_URL} color="pink" testid="hero-register-btn"><Ticket className="h-5 w-5" /> Register Now</PlayButton>
@@ -97,11 +99,11 @@ export default function Hero() {
 
         <motion.div style={{ y: yImg, x: imgX }} initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }} className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div className="relative rounded-[2rem] rounded-tr-[7rem] border-[4px] border-ink bg-white shadow-[10px_10px_0px_0px_#141414] overflow-hidden">
-            <img src={IMAGES.heroFlatlay} alt="Board game festival flat lay" className="h-[340px] sm:h-[440px] w-full object-cover" loading="eager" />
+            <img src={IMAGES.hero} alt="Playtopia board game festival" className="h-[340px] sm:h-[440px] w-full object-cover" loading="eager" />
           </div>
           <div className="absolute -bottom-6 -left-6 rounded-2xl border-[3px] border-ink bg-teal px-5 py-3 shadow-[6px_6px_0px_0px_#141414] rotate-[-4deg]">
-            <div className="text-2xl font-black leading-none">1000+</div>
-            <div className="text-[11px] font-bold uppercase tracking-wide">Games in play</div>
+            <div className="text-2xl font-black leading-none">200+</div>
+            <div className="text-[11px] font-bold uppercase tracking-wide">Board games</div>
           </div>
           <div className="absolute -top-5 -right-3 animate-floaty"><Shape type="plus" color="amber" size={48} /></div>
         </motion.div>

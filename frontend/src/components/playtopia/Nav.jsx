@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Ticket } from "lucide-react";
-import { Logo, PlayButton } from "./primitives";
+import { Logo, PlayButton, VersionBadge } from "./primitives";
 import { TICKET_URL } from "@/data/content";
 
 const LINKS = [
   { label: "About", href: "#about" },
   { label: "The Zones", href: "#zones" },
+  { label: "Grown-Up Zone", href: "#grown-up-zone" },
   { label: "Attractions", href: "#attractions" },
   { label: "Communities", href: "#communities" },
   { label: "Event Details", href: "#event-details" },
@@ -32,7 +33,10 @@ export default function Nav() {
       data-testid="main-nav"
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 py-3.5">
-        <a href="#top" data-testid="nav-logo-link"><Logo className="h-7 sm:h-9" /></a>
+        <a href="#top" data-testid="nav-logo-link" className="inline-flex items-center gap-2">
+          <Logo className="h-7 sm:h-9" />
+          <VersionBadge className="text-xs sm:text-sm" />
+        </a>
 
         <nav className="hidden lg:flex items-center gap-8">
           {LINKS.map((l) => (

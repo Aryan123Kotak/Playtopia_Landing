@@ -5,6 +5,7 @@ import Hero from "@/components/playtopia/Hero";
 import WhatIsPlaytopia from "@/components/playtopia/WhatIsPlaytopia";
 import Ribbon from "@/components/playtopia/Ribbon";
 import Zones from "@/components/playtopia/Zones";
+import GrownUpZone from "@/components/playtopia/GrownUpZone";
 import KeyAttractions from "@/components/playtopia/KeyAttractions";
 import Communities from "@/components/playtopia/MarketMomentum";
 import WhoIsItFor from "@/components/playtopia/Audience";
@@ -21,6 +22,7 @@ function App() {
         <WhatIsPlaytopia />
         <Ribbon color="coral" direction="left" />
         <Zones />
+        <GrownUpZone />
         <KeyAttractions />
         <Ribbon color="teal" direction="right" />
         <Communities />

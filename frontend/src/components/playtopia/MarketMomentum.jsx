@@ -14,13 +14,10 @@ export default function Communities() {
         <div className="max-w-3xl">
           <Eyebrow color="pink">The Communities</Eyebrow>
           <h2 className="mt-4 text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tighter leading-[0.9]">
-            Good Games. <span className="text-coral">Great</span> <span className="text-teal">People.</span>
+            Come solo. <span className="text-coral">Leave with a</span> <span className="text-teal">rematch lined up.</span>
           </h2>
           <p className="mt-6 max-w-2xl text-lg sm:text-xl font-medium text-ink/75">
-            Pune's board-game communities come together under one roof — bringing their favourite games, expertise and, inevitably, some very strong opinions about the rules.
-          </p>
-          <p className="mt-4 max-w-2xl text-base sm:text-lg font-medium text-ink/70">
-            Whether you're a seasoned player, a casual gamer or someone who has never played beyond Monopoly, there's a table waiting for you.
+            Meet Pune’s board game crowd over a first round. Ask someone to show you a favourite, teach one of your own or join a table for a quick game.
           </p>
         </div>
 

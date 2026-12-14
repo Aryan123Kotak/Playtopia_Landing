@@ -12,15 +12,15 @@ export default function WhatIsPlaytopia() {
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-4xl">
-          <Eyebrow color="amber">What is Playtopia</Eyebrow>
+          <Eyebrow color="amber">About</Eyebrow>
           <h2 className="mt-4 text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tighter leading-[0.9]">
-            1000+ Games. One Day.<br /><span className="text-teal">Three Zones.</span> Countless Ways to Play.
+            200+ Board Games.<br /><span className="text-teal">Seven Hours.</span> Who’s Playing First?
           </h2>
           <p className="mt-6 max-w-2xl text-lg sm:text-xl font-medium text-cream/80">
-            Playtopia is a celebration of board games, competition, communities and the people who make playing them so much fun.
+            Our first edition brought together over 1,000 players. Now it’s Undri’s turn.
           </p>
           <p className="mt-4 max-w-2xl text-lg sm:text-xl font-semibold text-cream/90">
-            Discover new games. Meet new people. Challenge your friends. Find your next obsession.
+            Bring your family, round up your friends or come solo and find a new opponent across the table.
           </p>
         </div>
 

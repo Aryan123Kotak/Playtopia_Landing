@@ -10,11 +10,11 @@ export default function WhoIsItFor() {
         <div className="max-w-3xl">
           <Eyebrow color="teal">Who is it for?</Eyebrow>
           <h2 className="mt-4 text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tighter leading-[0.9]">
-            Find Your <span className="text-pink">Player Type.</span>
+            Which <span className="text-pink">player</span> are you?
           </h2>
         </div>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PERSONAS.map((p, i) => (
             <motion.div
               key={p.name}
