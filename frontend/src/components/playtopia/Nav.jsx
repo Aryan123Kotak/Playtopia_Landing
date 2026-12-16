@@ -32,22 +32,22 @@ export default function Nav() {
       className={`fixed top-0 inset-x-0 z-50 border-b-[3px] border-ink transition-colors duration-300 ${scrolled ? "bg-cream/95 backdrop-blur" : "bg-cream"}`}
       data-testid="main-nav"
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 py-3.5">
-        <a href="#top" data-testid="nav-logo-link" className="inline-flex items-center gap-2">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 xl:gap-10 px-5 sm:px-8 py-3.5">
+        <a href="#top" data-testid="nav-logo-link" className="inline-flex shrink-0 items-center gap-2">
           <Logo className="h-7 sm:h-9" />
           <VersionBadge className="text-xs sm:text-sm" />
         </a>
 
-        <nav className="hidden lg:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-8">
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} data-testid={`nav-link-${l.label.toLowerCase()}`} className="text-sm font-bold uppercase tracking-wide text-ink/80 hover:text-pink transition-colors duration-150">
+            <a key={l.href} href={l.href} data-testid={`nav-link-${l.label.toLowerCase()}`} className="whitespace-nowrap text-sm font-bold uppercase tracking-wide text-ink/80 hover:text-pink transition-colors duration-150">
               {l.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
-          <PlayButton href={TICKET_URL} color="pink" testid="nav-register-btn" className="!px-5 !py-2.5 hidden sm:inline-flex">
+        <div className="flex shrink-0 items-center gap-3">
+          <PlayButton href={TICKET_URL} color="pink" testid="nav-register-btn" className="!px-5 !py-2.5 whitespace-nowrap hidden sm:inline-flex">
             <Ticket className="h-4 w-4" /> Register Now
           </PlayButton>
           <button onClick={() => setOpen((o) => !o)} data-testid="mobile-menu-toggle" className="lg:hidden grid place-items-center h-10 w-10 rounded-full border-[3px] border-ink bg-amber" aria-label="Menu">

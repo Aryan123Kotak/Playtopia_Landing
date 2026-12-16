@@ -50,7 +50,7 @@ export default function Hero() {
   };
 
   return (
-    <section id="top" ref={ref} onMouseMove={onMove} onMouseLeave={onLeave} className="relative min-h-[100svh] overflow-hidden pt-28 sm:pt-32 pb-20" data-testid="hero-section">
+    <section id="top" ref={ref} onMouseMove={onMove} onMouseLeave={onLeave} className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pt-36 sm:pt-40 pb-20" data-testid="hero-section">
       <motion.div style={{ x: g1x, y: g1y }} className="pointer-events-none absolute -left-24 top-24 h-[26rem] w-[26rem] rounded-full bg-teal/30 blur-[90px]" />
       <motion.div style={{ x: g2x, y: g2y }} className="pointer-events-none absolute right-0 top-8 h-[24rem] w-[24rem] rounded-full bg-pink/25 blur-[90px]" />
       <motion.div style={{ x: g3x, y: g3y }} className="pointer-events-none absolute left-1/3 bottom-0 h-[22rem] w-[22rem] rounded-full bg-amber/30 blur-[90px]" />
@@ -63,7 +63,7 @@ export default function Hero() {
       <motion.div style={{ y: ySlow }} className="pointer-events-none absolute right-[9%] top-[28%]"><motion.div style={{ x: s2x, y: s2y }} className="animate-spinslow"><Shape type="ring" color="purple" size={72} /></motion.div></motion.div>
       <motion.div style={{ y: yFast }} className="pointer-events-none absolute right-[24%] bottom-[20%]"><motion.div style={{ x: s3x, y: s3y }} className="animate-floaty"><Shape type="triangle" color="lime" size={46} /></motion.div></motion.div>
 
-      <motion.div style={{ opacity: heroOpacity }} className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.85fr]">
+      <motion.div style={{ opacity: heroOpacity }} className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="mb-6 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-lime px-4 py-1.5 text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em]">
             The Festival of Play
