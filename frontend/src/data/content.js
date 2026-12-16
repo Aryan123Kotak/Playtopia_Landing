@@ -24,11 +24,11 @@ export const EVENT = {
 // the approved photo lands in /public.
 export const IMAGES = {
   hero: "/Hero Banner.png",
-  giantJenga: "/Jenga.png",
-  giantTwister: "/Twistter.png",
-  giantConnect4: null, // TODO: Giant Connect 4 photo (replaces chess)
-  activityZone: "/ACTIVITY ZONE.png",
-  boardGames: "/BOARD GAME ZONE.png",
+  giantJenga: "/Giant Jenga.png",
+  giantTwister: "/Twister.png",
+  giantConnect4: "/Giant Connect 4.png",
+  activityZone: "/Activity Zone.png",
+  boardGames: "/Board Games Zone.png",
   grownUpZone: null, // TODO: Grown-Up Zone photo (adults playing)
   instagram: null, // TODO: approved first-edition photo
   sponsors: "/SPONSER'S ZONE.png",
