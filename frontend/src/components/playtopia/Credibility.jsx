@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { MapPin, Clock, Instagram, Ticket } from "lucide-react";
 import { Eyebrow, HEX, Shape, PlayButton, MediaPlaceholder } from "./primitives";
-import { FOUNDATION, EVENT, TICKET_URL, INSTAGRAM_URL, INSTAGRAM_HANDLE, IMAGES } from "@/data/content";
+import { FOUNDATION, EVENT, TICKET_URL, INSTAGRAM_URL, INSTAGRAM_HANDLE, IMAGES, VIDEOS } from "@/data/content";
 
 export default function EventInfo() {
   return (
@@ -86,7 +86,19 @@ export default function EventInfo() {
             </a>
           </div>
           <div className="relative h-[240px] sm:h-[300px] overflow-hidden rounded-[1.5rem] border-[3px] border-cream">
-            {IMAGES.instagram ? (
+            {VIDEOS.highlights ? (
+              <video
+                className="h-full w-full object-cover"
+                src={VIDEOS.highlights}
+                poster={VIDEOS.highlightsPoster}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label="Highlights from Playtopia 1.0"
+              />
+            ) : IMAGES.instagram ? (
               <img src={IMAGES.instagram} alt="Highlights from Playtopia 1.0" className="h-full w-full object-cover" loading="lazy" />
             ) : (
               <MediaPlaceholder color="pink" label="Highlights from Playtopia 1.0" />
