@@ -35,6 +35,12 @@ export const IMAGES = {
   sponsors: "/Partners Zone.jpg",
 };
 
+// Video assets (muted, autoplay, looping on the site).
+export const VIDEOS = {
+  highlights: "/playtopia-highlights.mp4",
+  highlightsPoster: "/playtopia-highlights-poster.jpg",
+};
+
 export const CHAPTERS = [
   { no: "01", title: "Discover", zone: "Board Games Zone", line: "Pick a game you’ve never heard of and see who learns it fastest.", color: "teal" },
   { no: "02", title: "Compete", zone: "Activity Zone", line: "Challenge a friend to a round of Giant Connect 4.", color: "coral" },
