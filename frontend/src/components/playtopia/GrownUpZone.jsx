@@ -30,8 +30,8 @@ export default function GrownUpZone() {
             className="relative"
           >
             <div className="relative h-[280px] sm:h-[360px] overflow-hidden rounded-[2rem] rounded-tr-[6rem] border-[4px] border-ink shadow-[10px_10px_0px_0px_#141414]">
-              {IMAGES.grownUpZone ? (
-                <img src={IMAGES.grownUpZone} alt="Grown-ups playing at Playtopia" className="h-full w-full object-cover" loading="lazy" />
+              {IMAGES.grownUpZoneWide ? (
+                <img src={IMAGES.grownUpZoneWide} alt="Grown-ups playing at Playtopia" className="h-full w-full object-cover" loading="lazy" />
               ) : (
                 <MediaPlaceholder color="pink" label="Grown-Up Zone photo" />
               )}

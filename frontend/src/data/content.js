@@ -23,15 +23,16 @@ export const EVENT = {
 // shows a branded placeholder in its place. Swap null for "/File.png" once
 // the approved photo lands in /public.
 export const IMAGES = {
-  hero: "/Hero Banner.png",
+  hero: "/Hero_Image.jpg",
   giantJenga: "/Giant Jenga.png",
   giantTwister: "/Twister.png",
   giantConnect4: "/Giant Connect 4.png",
   activityZone: "/Activity Zone.png",
   boardGames: "/Board Games Zone.png",
-  grownUpZone: null, // TODO: Grown-Up Zone photo (adults playing)
+  grownUpZone: "/Grown-Up Zone Card.jpg", // Zones grid card (adults playing)
+  grownUpZoneWide: "/Grown-Up Zone Section.jpg", // dedicated Grown-Up Zone section photo
   instagram: null, // TODO: approved first-edition photo
-  sponsors: "/SPONSER'S ZONE.png",
+  sponsors: "/Partners Zone.jpg",
 };
 
 export const CHAPTERS = [
